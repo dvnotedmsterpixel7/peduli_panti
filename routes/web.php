@@ -12,3 +12,6 @@ Route::get('/', function () {
 });
 
 Route::resource('donatur', DonaturController::class);
+Route::get('/tes', function () {
+    return ('tes');
+});
