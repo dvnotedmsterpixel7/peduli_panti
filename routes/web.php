@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DonaturController;
+use App\Http\Controllers\DonasiBarangController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -12,6 +13,4 @@ Route::get('/', function () {
 });
 
 Route::resource('donatur', DonaturController::class);
-Route::get('/tes', function () {
-    return ('tes');
-});
+Route::resource('donasi-barangs', DonasiBarangController::class);

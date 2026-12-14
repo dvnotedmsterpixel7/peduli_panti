@@ -34,7 +34,7 @@
                     Donasi Uang
                 </a>
 
-                <a href="#"
+                <a href="{{ route('donasi-barangs.index') }}"
                    class="block px-4 py-3 rounded-lg hover:bg-blue-800">
                     Donasi Barang
                 </a>
