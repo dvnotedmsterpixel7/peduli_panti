@@ -1,283 +1,172 @@
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Donasi Uang</title>
+@extends('layouts.app')
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+@section('title', 'Data Donasi Uang')
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f8fafc;
-            padding: 35px;
-            color: #101d40;
-        }
+@section('page-title', 'Data Donasi Uang')
 
-        .container {
-            max-width: 1400px;
-            margin: auto;
-        }
+@section('content')
 
-        h1 {
-            font-family: Georgia, serif;
-            font-size: 48px;
-            margin-bottom: 12px;
-        }
+<!-- Header Halaman -->
+<div class="mb-8">
+    <h1 class="text-3xl font-bold text-blue-900">
+        Data <span class="text-orange-400">Donasi Uang</span>
+    </h1>
 
-        h1 span {
-            color: #0870d1;
-        }
-
-        .deskripsi {
-            color: #52627c;
-            font-size: 18px;
-            line-height: 1.5;
-            margin-bottom: 30px;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin-bottom: 25px;
-        }
-
-        .card {
-            display: flex;
-            align-items: center;
-            padding: 22px;
-            border: 1px solid #c9e0ff;
-            border-radius: 14px;
-            background: #eaf4ff;
-            min-height: 125px;
-        }
-
-        .card.orange {
-            background: #fff5e9;
-            border-color: #ffe3c3;
-        }
-
-        .icon {
-            width: 85px;
-            height: 85px;
-            border-radius: 50%;
-            background: #0878e8;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 35px;
-            flex-shrink: 0;
-        }
-
-        .orange .icon {
-            background: #ff9d22;
-        }
-
-        .card:nth-child(3) .icon {
-            background: #0756a8;
-        }
-
-        .card-info {
-            border-left: 2px solid #c5d1df;
-            padding-left: 22px;
-            margin-left: 20px;
-        }
-
-        .card-info p {
-            font-size: 17px;
-            color: #465b79;
-            margin-bottom: 8px;
-        }
-
-        .card-info h2 {
-            color: #075eb5;
-            font-size: 27px;
-        }
-
-        .riwayat {
-            background: white;
-            border: 1px solid #d8dce2;
-            border-radius: 14px;
-            padding: 20px;
-        }
-
-        .riwayat h2 {
-            font-family: Georgia, serif;
-            font-size: 27px;
-            margin-bottom: 18px;
-            border-left: 7px solid #0878e8;
-            padding-left: 15px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: center;
-        }
-
-        thead {
-            background: #0758aa;
-            color: white;
-        }
-
-        th {
-            padding: 13px;
-            font-size: 16px;
-        }
-
-        td {
-            padding: 11px;
-            border: 1px solid #dce0e5;
-            color: #151515;
-            font-size: 16px;
-        }
-
-        th:first-child {
-            border-radius: 8px 0 0 8px;
-        }
-
-        th:last-child {
-            border-radius: 0 8px 8px 0;
-        }
-
-        tbody tr:hover {
-            background: #f2f7ff;
-        }
-
-        .kosong {
-            padding: 25px;
-            color: #777;
-        }
-
-        @media (max-width: 900px) {
-            .cards {
-                grid-template-columns: 1fr;
-            }
-
-            body {
-                padding: 20px;
-            }
-        }
-
-        @media (max-width: 600px) {
-            h1 {
-                font-size: 34px;
-            }
-
-            .card-info h2 {
-                font-size: 21px;
-            }
-
-            .icon {
-                width: 65px;
-                height: 65px;
-                font-size: 27px;
-            }
-
-            .riwayat {
-                overflow-x: auto;
-            }
-
-            table {
-                min-width: 600px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <h1>Data <span>Donasi Uang</span></h1>
-
-    <p class="deskripsi">
+    <p class="text-slate-500 mt-2">
         Terima kasih atas kepedulian Anda dalam berbagi
-        <br>
         untuk mereka yang membutuhkan.
     </p>
+</div>
 
-    <!-- Ringkasan Donasi -->
-    <div class="cards">
 
-        <div class="card">
-            <div class="icon">Rp</div>
+<!-- Ringkasan Donasi -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
 
-            <div class="card-info">
-                <p>Total Donasi</p>
-                <h2>
-                    Rp {{ number_format($totalDonasi, 0, ',', '.') }}
-                </h2>
-            </div>
+    <!-- Total Donasi -->
+    <div class="bg-white border border-slate-200
+                rounded-xl p-6 shadow-sm flex items-center gap-5">
+
+        <div class="w-16 h-16 rounded-full bg-blue-100
+                    text-blue-700 flex items-center
+                    justify-center text-2xl font-bold shrink-0">
+            Rp
         </div>
 
-        <div class="card orange">
-            <div class="icon">▦</div>
+        <div class="min-w-0">
+            <p class="text-slate-500 text-sm">
+                Total Donasi
+            </p>
 
-            <div class="card-info">
-                <p>Jumlah Transaksi</p>
-                <h2>{{ $jumlahTransaksi }} Donasi</h2>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="icon">▣</div>
-
-            <div class="card-info">
-                <p>Metode Terbanyak</p>
-                <h2>{{ $metodeTerbanyak }}</h2>
-            </div>
+            <h2 class="text-2xl font-bold text-blue-900 mt-1 break-words">
+                Rp {{ number_format($totalDonasi, 0, ',', '.') }}
+            </h2>
         </div>
 
     </div>
 
-    <!-- Riwayat Donasi -->
-    <div class="riwayat">
 
-        <h2>Riwayat Donasi Uang</h2>
+    <!-- Jumlah Transaksi -->
+    <div class="bg-white border border-slate-200
+                rounded-xl p-6 shadow-sm flex items-center gap-5">
 
-        <table>
+        <div class="w-16 h-16 rounded-full bg-orange-100
+                    text-orange-500 flex items-center
+                    justify-center text-2xl font-bold shrink-0">
+            #
+        </div>
 
-            <thead>
+        <div class="min-w-0">
+            <p class="text-slate-500 text-sm">
+                Jumlah Transaksi
+            </p>
+
+            <h2 class="text-2xl font-bold text-orange-500 mt-1">
+                {{ $jumlahTransaksi }} Donasi
+            </h2>
+        </div>
+
+    </div>
+
+
+    <!-- Metode Terbanyak -->
+    <div class="bg-white border border-slate-200
+                rounded-xl p-6 shadow-sm flex items-center gap-5">
+
+        <div class="w-16 h-16 rounded-full bg-blue-100
+                    text-blue-700 flex items-center
+                    justify-center text-2xl font-bold shrink-0">
+            <span>✓</span>
+        </div>
+
+        <div class="min-w-0">
+            <p class="text-slate-500 text-sm">
+                Metode Terbanyak
+            </p>
+
+            <h2 class="text-2xl font-bold text-blue-900 mt-1 break-words">
+                {{ $metodeTerbanyak }}
+            </h2>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Riwayat Donasi -->
+<div class="bg-white border border-slate-200
+            rounded-xl shadow-sm overflow-hidden">
+
+    <!-- Header Tabel -->
+    <div class="p-6 border-b border-slate-200">
+
+        <h2 class="text-xl font-semibold text-blue-900">
+            Riwayat Donasi Uang
+        </h2>
+
+        <p class="text-slate-500 text-sm mt-1">
+            Berikut merupakan daftar transaksi donasi uang yang telah tercatat.
+        </p>
+
+    </div>
+
+
+    <!-- Tabel -->
+    <div class="overflow-x-auto">
+
+        <table class="w-full text-left">
+
+            <thead class="bg-blue-50 text-blue-900 text-sm">
+
                 <tr>
-                    <th>No</th>
-                    <th>Nominal</th>
-                    <th>Tanggal</th>
-                    <th>Metode Pembayaran</th>
+                    <th class="px-6 py-4">No</th>
+                    <th class="px-6 py-4">Nominal</th>
+                    <th class="px-6 py-4">Tanggal</th>
+                    <th class="px-6 py-4">Metode Pembayaran</th>
                 </tr>
+
             </thead>
 
-            <tbody>
+
+            <tbody class="divide-y divide-slate-200">
 
                 @forelse ($donasi as $item)
 
-                    <tr>
-                        <td>{{ $loop->iteration }}</td>
+                    <tr class="hover:bg-slate-50 transition">
 
-                        <td>
+                        <td class="px-6 py-4 text-slate-500">
+                            {{ $loop->iteration }}
+                        </td>
+
+                        <td class="px-6 py-4 font-semibold text-blue-900">
                             Rp {{ number_format($item->nominal, 0, ',', '.') }}
                         </td>
 
-                        <td>
+                        <td class="px-6 py-4 text-slate-700">
                             {{ $item->donated_at->translatedFormat('d F Y') }}
                         </td>
 
-                        <td>{{ $item->payment_method }}</td>
+                        <td class="px-6 py-4 text-slate-700">
+                            {{ $item->payment_method }}
+                        </td>
+
                     </tr>
 
                 @empty
 
                     <tr>
-                        <td colspan="4" class="kosong">
-                            Belum ada data donasi.
+                        <td colspan="4"
+                            class="px-6 py-12 text-center">
+
+                            <p class="text-slate-600 text-lg">
+                                Belum ada data donasi.
+                            </p>
+
+                            <p class="text-slate-500 text-sm mt-2">
+                                Data transaksi donasi uang akan ditampilkan di sini.
+                            </p>
+
                         </td>
                     </tr>
 
@@ -291,5 +180,4 @@
 
 </div>
 
-</body>
-</html>
+@endsection
