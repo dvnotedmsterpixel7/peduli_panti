@@ -3,320 +3,166 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Akun - PeduliPanti</title>
+    <title>Registrasi - PeduliPanti</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 30px 15px;
-            background: linear-gradient(135deg, #f8fbff, #e9f2ff);
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            width: 550px;
-            height: 300px;
-            right: -150px;
-            top: -130px;
-            background: #d8e9ff;
-            border-radius: 45%;
-            transform: rotate(20deg);
-            z-index: -1;
-        }
-
-        body::after {
-            content: "";
-            position: fixed;
-            width: 650px;
-            height: 200px;
-            left: -150px;
-            bottom: -100px;
-            background: #d8e9ff;
-            border-radius: 50%;
-            transform: rotate(15deg);
-            z-index: -1;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 800px;
-            padding: 50px;
-            background: rgba(255,255,255,0.96);
-            border-radius: 25px;
-            box-shadow: 0 10px 35px rgba(40,90,160,0.12);
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 45px;
-        }
-
-        .logo {
-            font-family: Georgia, serif;
-            font-size: 55px;
-            font-weight: bold;
-            color: #102b5c;
-            margin-bottom: 20px;
-        }
-
-        .logo span {
-            color: #1474e8;
-        }
-
-        h2 {
-            color: #102b5c;
-            font-size: 38px;
-            margin-bottom: 12px;
-        }
-
-        .subtitle {
-            color: #60718f;
-            font-size: 20px;
-        }
-
-        .form-group {
-            margin-bottom: 24px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 10px;
-            font-size: 19px;
-            font-weight: bold;
-            color: #102044;
-        }
-
-        input {
-            width: 100%;
-            padding: 17px 22px;
-            border: 1px solid #b9c9e3;
-            border-radius: 12px;
-            font-size: 18px;
-            outline: none;
-        }
-
-        input:focus {
-            border-color: #1474e8;
-            box-shadow: 0 0 5px rgba(20,116,232,0.2);
-        }
-
-        .password-box {
-            position: relative;
-        }
-
-        .password-box input {
-            padding-right: 100px;
-        }
-
-        .toggle {
-            position: absolute;
-            right: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            border: none;
-            background: none;
-            color: #64748b;
-            cursor: pointer;
-            font-size: 13px;
-        }
-
-        .error {
-            color: #dc2626;
-            font-size: 14px;
-            margin-top: 7px;
-        }
-
-        .success {
-            padding: 12px;
-            background: #dcfce7;
-            color: #166534;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-
-        .btn {
-            width: 100%;
-            padding: 17px;
-            background: linear-gradient(90deg, #1672d9, #1268c9);
-            border: none;
-            border-radius: 12px;
-            color: white;
-            font-size: 22px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 5px;
-        }
-
-        .btn:hover {
-            background: #105bb2;
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 28px;
-            color: #64748b;
-            font-size: 18px;
-        }
-
-        .footer a {
-            color: #086ce0;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        @media(max-width: 600px) {
-            .container {
-                padding: 30px 22px;
-            }
-
-            .logo {
-                font-size: 38px;
-            }
-
-            h2 {
-                font-size: 29px;
-            }
-
-            .subtitle {
-                font-size: 15px;
-            }
-
-            label {
-                font-size: 16px;
-            }
-
-            input {
-                font-size: 15px;
-            }
-        }
-    </style>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col justify-center items-center p-4">
 
-<body>
+    <div class="w-full max-w-md">
 
-<div class="container">
-
-    <div class="header">
-        <div class="logo">
-            Peduli<span>Panti</span>
+        <!-- Brand Header -->
+        <div class="text-center mb-8">
+            <div class="inline-block bg-blue-900 text-white px-6 py-3 rounded-xl shadow-sm mb-3">
+                <h1 class="text-2xl font-bold tracking-wide">
+                    Peduli<span class="text-orange-400">Panti</span>
+                </h1>
+            </div>
+            <p class="text-slate-500 text-sm">
+                Sistem Informasi Donasi & Kebutuhan Panti Asuhan
+            </p>
         </div>
 
-        <h2>Daftar Akun</h2>
+        <!-- Card Registrasi -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8">
 
-        <p class="subtitle">
-            Bergabunglah untuk berbagi dan peduli bersama kami.
+            <div class="mb-6">
+                <h2 class="text-xl font-bold text-slate-800">Buat Akun Baru</h2>
+                <p class="text-slate-500 text-sm mt-1">
+                    Lengkapi data berikut untuk mendaftar sebagai donatur.
+                </p>
+            </div>
+
+            <form action="{{ route('register') }}" method="POST" class="space-y-5">
+                @csrf
+
+                <!-- Nama Lengkap -->
+                <div>
+                    <label for="name" class="block font-medium text-slate-700 mb-2">
+                        Nama Lengkap
+                    </label>
+                    <input type="text"
+                           name="name"
+                           id="name"
+                           value="{{ old('name') }}"
+                           placeholder="Masukkan nama lengkap"
+                           required
+                           class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none @error('name') border-red-500 @enderror">
+
+                    @error('name')
+                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label for="email" class="block font-medium text-slate-700 mb-2">
+                        Email
+                    </label>
+                    <input type="email"
+                           name="email"
+                           id="email"
+                           value="{{ old('email') }}"
+                           placeholder="contoh@email.com"
+                           required
+                           class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none @error('email') border-red-500 @enderror">
+
+                    @error('email')
+                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Nomor HP -->
+                <div>
+                    <label for="no_hp" class="block font-medium text-slate-700 mb-2">
+                        Nomor HP
+                    </label>
+                    <input type="text"
+                           name="no_hp"
+                           id="no_hp"
+                           value="{{ old('no_hp') }}"
+                           placeholder="Contoh: 081234567890"
+                           maxlength="20"
+                           required
+                           class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none @error('no_hp') border-red-500 @enderror">
+
+                    @error('no_hp')
+                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Alamat -->
+                <div>
+                    <label for="alamat" class="block font-medium text-slate-700 mb-2">
+                        Alamat
+                    </label>
+                    <textarea name="alamat"
+                              id="alamat"
+                              rows="3"
+                              placeholder="Masukkan alamat lengkap"
+                              required
+                              class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none @error('alamat') border-red-500 @enderror">{{ old('alamat') }}</textarea>
+
+                    @error('alamat')
+                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label for="password" class="block font-medium text-slate-700 mb-2">
+                        Password
+                    </label>
+                    <input type="password"
+                           name="password"
+                           id="password"
+                           placeholder="Minimal 8 karakter"
+                           required
+                           class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none @error('password') border-red-500 @enderror">
+
+                    @error('password')
+                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Konfirmasi Password -->
+                <div>
+                    <label for="password_confirmation" class="block font-medium text-slate-700 mb-2">
+                        Konfirmasi Password
+                    </label>
+                    <input type="password"
+                           name="password_confirmation"
+                           id="password_confirmation"
+                           placeholder="Ulangi password"
+                           required
+                           class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit"
+                            class="w-full bg-blue-700 hover:bg-blue-800 text-white font-medium py-3 px-5 rounded-lg transition">
+                        Daftar Sekarang
+                    </button>
+                </div>
+            </form>
+
+            <!-- Link Kembali ke Login -->
+            <div class="mt-6 pt-5 border-t border-slate-200 text-center text-sm text-slate-600">
+                Sudah punya akun?
+                <a href="{{ route('login') }}"
+                   class="text-blue-700 hover:text-blue-900 font-semibold">
+                    Masuk di sini
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <p class="text-center text-xs text-slate-400 mt-6">
+            © {{ date('Y') }} PeduliPanti
         </p>
+
     </div>
-
-    @if(session('success'))
-        <div class="success">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    <form action="{{ route('register.store') }}" method="POST">
-        @csrf
-
-        <div class="form-group">
-            <label>Nama Lengkap</label>
-
-            <input type="text"
-                name="name"
-                placeholder="Masukkan nama lengkap Anda"
-                value="{{ old('name') }}">
-
-            @error('name')
-                <div class="error">{{ $message }}</div>
-            @enderror
-        </div>
-
-        <div class="form-group">
-            <label>Email</label>
-
-            <input type="email"
-                name="email"
-                placeholder="Masukkan email Anda"
-                value="{{ old('email') }}">
-
-            @error('email')
-                <div class="error">{{ $message }}</div>
-            @enderror
-        </div>
-
-        <div class="form-group">
-            <label>Password</label>
-
-            <div class="password-box">
-                <input type="password"
-                    name="password"
-                    id="password"
-                    placeholder="Masukkan password Anda">
-
-                <button type="button" class="toggle"
-                    onclick="togglePassword('password', this)">
-                    Tampilkan
-                </button>
-            </div>
-
-            @error('password')
-                <div class="error">{{ $message }}</div>
-            @enderror
-        </div>
-
-        <div class="form-group">
-            <label>Konfirmasi Password</label>
-
-            <div class="password-box">
-                <input type="password"
-                    name="password_confirmation"
-                    id="password_confirmation"
-                    placeholder="Ulangi password Anda">
-
-                <button type="button" class="toggle"
-                    onclick="togglePassword('password_confirmation', this)">
-                    Tampilkan
-                </button>
-            </div>
-        </div>
-
-        <button type="submit" class="btn">
-            Daftar
-        </button>
-    </form>
-
-    <div class="footer">
-        Sudah punya akun?
-        <a href="{{ route('login') }}">Login di sini</a>
-    </div>
-
-</div>
-
-<script>
-    function togglePassword(id, button) {
-        const input = document.getElementById(id);
-
-        if (input.type === "password") {
-            input.type = "text";
-            button.innerText = "Sembunyikan";
-        } else {
-            input.type = "password";
-            button.innerText = "Tampilkan";
-        }
-    }
-</script>
 
 </body>
 </html>

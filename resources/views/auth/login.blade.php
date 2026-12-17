@@ -5,171 +5,106 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - PeduliPanti</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            background: linear-gradient(135deg, #f8fbff, #e9f2ff);
-        }
-
-        .container {
-            background: white;
-            width: 100%;
-            max-width: 650px;
-            padding: 45px;
-            border-radius: 22px;
-            box-shadow: 0 10px 35px rgba(40,90,160,.12);
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-
-        .logo {
-            font-family: Georgia, serif;
-            font-size: 48px;
-            font-weight: bold;
-            color: #102b5c;
-        }
-
-        .logo span {
-            color: #1474e8;
-        }
-
-        h2 {
-            color: #102b5c;
-            margin: 20px 0 10px;
-            font-size: 34px;
-        }
-
-        p {
-            color: #64748b;
-        }
-
-        .form-group {
-            margin-bottom: 22px;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 10px;
-            color: #102044;
-        }
-
-        input {
-            width: 100%;
-            padding: 16px;
-            border: 1px solid #b9c9e3;
-            border-radius: 10px;
-            font-size: 16px;
-        }
-
-        .error {
-            color: red;
-            font-size: 14px;
-            margin-top: 7px;
-        }
-
-        .btn {
-            width: 100%;
-            padding: 16px;
-            border: none;
-            border-radius: 10px;
-            background: #1672d9;
-            color: white;
-            font-size: 20px;
-            cursor: pointer;
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 25px;
-        }
-
-        a {
-            color: #086ce0;
-            text-decoration: none;
-        }
-
-        @media(max-width: 600px) {
-            .container {
-                padding: 30px 22px;
-            }
-        }
-    </style>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col justify-center items-center p-4">
 
-<body>
+    <div class="w-full max-w-md">
 
-<div class="container">
-
-    <div class="header">
-        <div class="logo">
-            Peduli<span>Panti</span>
+        <!-- Brand Header -->
+        <div class="text-center mb-8">
+            <div class="inline-block bg-blue-900 text-white px-6 py-3 rounded-xl shadow-sm mb-3">
+                <h1 class="text-2xl font-bold tracking-wide">
+                    Peduli<span class="text-orange-400">Panti</span>
+                </h1>
+            </div>
+            <p class="text-slate-500 text-sm">
+                Sistem Informasi Donasi & Kebutuhan Panti Asuhan
+            </p>
         </div>
 
-        <h2>Login Akun</h2>
+        <!-- Card Login -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8">
 
-        <p>Selamat datang kembali di PeduliPanti.</p>
-    </div>
+            <div class="mb-6">
+                <h2 class="text-xl font-bold text-slate-800">Masuk ke Akun</h2>
+                <p class="text-slate-500 text-sm mt-1">
+                    Silakan masukkan email dan password Anda.
+                </p>
+            </div>
 
-    @if(session('success'))
-        <p style="color:green; margin-bottom:15px;">
-            {{ session('success') }}
+            <!-- Notifikasi Sukses (misal setelah registrasi / logout) -->
+            @if (session('success'))
+                <div class="mb-5 bg-green-100 text-green-800 px-4 py-3 rounded-lg text-sm">
+                    {{ session('success') }}
+                </div>
+            @endif
+
+            <form action="{{ route('login') }}" method="POST" class="space-y-5">
+                @csrf
+
+                <!-- Email -->
+                <div>
+                    <label for="email" class="block font-medium text-slate-700 mb-2">
+                        Email
+                    </label>
+                    <input type="email"
+                           name="email"
+                           id="email"
+                           value="{{ old('email') }}"
+                           placeholder="admin@pedulipanti.com"
+                           required
+                           autofocus
+                           class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none @error('email') border-red-500 @enderror">
+
+                    @error('email')
+                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label for="password" class="block font-medium text-slate-700 mb-2">
+                        Password
+                    </label>
+                    <input type="password"
+                           name="password"
+                           id="password"
+                           placeholder="Masukkan password"
+                           required
+                           class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none @error('password') border-red-500 @enderror">
+
+                    @error('password')
+                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Tombol Submit -->
+                <div class="pt-2">
+                    <button type="submit"
+                            class="w-full bg-blue-700 hover:bg-blue-800 text-white font-medium py-3 px-5 rounded-lg transition">
+                        Masuk
+                    </button>
+                </div>
+            </form>
+
+            <!-- Link ke Halaman Registrasi -->
+            <div class="mt-6 pt-5 border-t border-slate-200 text-center text-sm text-slate-600">
+                Belum punya akun?
+                <a href="{{ route('register') }}"
+                   class="text-blue-700 hover:text-blue-900 font-semibold">
+                    Daftar di sini
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <p class="text-center text-xs text-slate-400 mt-6">
+            © {{ date('Y') }} PeduliPanti
         </p>
-    @endif
 
-    <form action="{{ route('login.process') }}" method="POST">
-        @csrf
-
-        <div class="form-group">
-            <label>Email</label>
-
-            <input type="email"
-                name="email"
-                placeholder="Masukkan email Anda"
-                value="{{ old('email') }}">
-
-            @error('email')
-                <div class="error">{{ $message }}</div>
-            @enderror
-        </div>
-
-        <div class="form-group">
-            <label>Password</label>
-
-            <input type="password"
-                name="password"
-                placeholder="Masukkan password Anda">
-
-            @error('password')
-                <div class="error">{{ $message }}</div>
-            @enderror
-        </div>
-
-        <button type="submit" class="btn">
-            Login
-        </button>
-    </form>
-
-    <div class="footer">
-        Belum punya akun?
-        <a href="{{ route('register') }}">Daftar di sini</a>
     </div>
-
-</div>
 
 </body>
 </html>
